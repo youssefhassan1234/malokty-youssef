@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Our Story — A Love Journey</title>
+     <meta name="description" content="A cinematic romantic celebration — memories, moments, and forever.">
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+     <link rel="stylesheet" href="css/variables.css">
+     <link rel="stylesheet" href="css/base.css">
+     <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body>
+     <audio id="bg-music" loop preload="metadata"></audio>
+
+     <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+     <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+     <div class="loader" id="loader" role="status" aria-live="polite">
+          <div class="loader__ring" aria-hidden="true"></div>
+          <p class="loader__text">ثانيه واحده يروحي معلش 😂</p>
+     </div>
+
+     <div class="gradient-blobs" aria-hidden="true">
+          <div class="blob blob--1"></div>
+          <div class="blob blob--2"></div>
+          <div class="blob blob--3"></div>
+     </div>
+
+     <div class="hearts-layer" id="hearts-layer" aria-hidden="true"></div>
+
+     <div class="cake-intro" id="cake-intro" role="dialog" aria-modal="true" aria-label="Welcome">
+          <div class="cake-intro__particles" id="intro-particles"></div>
+          <div class="cake-wrap">
+               <div class="cake-glow" aria-hidden="true"></div>
+               <svg class="intro-heart-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <defs>
+                         <lineargradient id="heartFill" x1="15%" y1="5%" x2="85%" y2="95%">
+                              <stop offset="0%" stop-color="#fff7fb" />
+                              <stop offset="35%" stop-color="#fda4af" />
+                              <stop offset="70%" stop-color="#fb7185" />
+                              <stop offset="100%" stop-color="#e11d48" />
+                         </lineargradient>
+                         <lineargradient id="heartShine" x1="50%" y1="0%" x2="50%" y2="100%">
+                              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+                              <stop offset="45%" stop-color="#ffffff" stop-opacity="0" />
+                              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                         </lineargradient>
+                         <radialgradient id="heartInnerGlow" cx="45%" cy="38%" r="55%">
+                              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+                              <stop offset="55%" stop-color="#ffffff" stop-opacity="0" />
+                         </radialgradient>
+                    </defs>
+                    <path class="intro-heart-shape"
+                         d="M100,175 C55,138 28,105 28,72 C28,48 45,32 65,32 C82,32 94,42 100,54 C106,42 118,32 135,32 C155,32 172,48 172,72 C172,105 145,138 100,175 Z"
+                         fill="url(#heartFill)" stroke="rgba(255,255,255,0.65)" stroke-width="1.25" />
+                    <path d="M100,175 C55,138 28,105 28,72 C28,48 45,32 65,32 C82,32 94,42 100,54 C106,42 118,32 135,32 C155,32 172,48 172,72 C172,105 145,138 100,175 Z"
+                         fill="url(#heartInnerGlow)" />
+                    <ellipse cx="72" cy="52" rx="34" ry="26" fill="url(#heartShine)" transform="rotate(-22 72 52)" />
+               </svg>
+               <div class="intro-heart-words">
+                    <!-- <p class="intro-heart-words__line intro-heart-words__line--script">بحبك </p> -->
+                    <p class="intro-heart-words__line intro-heart-words__line--accent">بحبكك يملوكتي</p>
+                    <p class="intro-heart-words__line intro-heart-words__line--soft">
+                          عاملك موقع كامل اصالحك بيه اهه علشان عارفك شايله جواكي مني وكمان متاكد ان دا هيخليكي تطمني اني دايما جنبكك 😂❤
+                    </p>
+               </div>
+          </div>
+          <p class="cake-intro__hint">اعملي سكرول يلا وخلصي 😂</p>
+     </div>
+
+     <header class="header" id="header">
+          <a href="#top" class="logo">youssef &amp; malak</a>
+          <nav class="nav-desktop" aria-label="Primary">
+               <a href="#story">Story</a>
+               <a href="#gallery">Gallery</a>
+               <a href="#quotes">love notes</a>
+               <a href="#countdown">Countdown</a>
+          </nav>
+          <div class="header-actions">
+               <button type="button" class="btn-icon" id="music-toggle" aria-pressed="false"
+                    aria-label="Toggle background music" title="Music">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                         <path d="M9 18V5l12-2v13" />
+                         <circle cx="6" cy="18" r="3" />
+                         <circle cx="18" cy="16" r="3" />
+                    </svg>
+               </button>
+               <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false"
+                    aria-controls="mobile-nav" aria-label="Open menu">
+                    <span></span><span></span><span></span>
+               </button>
+          </div>
+     </header>
+
+     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" inert>
+          <a href="#top">Home</a>
+          <a href="#story">Story</a>
+          <a href="#favorite-picture">Memories</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#quotes">Quotes</a>
+          <a href="#countdown">Countdown</a>
+     </nav>
+
+     <main class="site-main" id="site-main">
+          <section class="hero section" id="top">
+               <p class="hero__eyebrow">Youssef &amp; malak</p>
+               <h1 class="hero__title">
+                    <span>forever begins here</span>
+                    <span>بحبك اوي والله</span>
+               </h1>
+               <p class="hero__typing" id="hero-typing" aria-live="polite"></p>
+               <a href="#story" class="btn-primary">دوسي هنا علشان تشوفي حكايتنا 😂❤</a>
+          </section>
+
+          <section class="section" id="story" data-aos="fade-up">
+               <!-- <p class="section__label">رحلتنا</p> -->
+               <h2 class="section__title">❤ رحلتنا </h2>
+               <p class="section__lead">
+                    احنا عشنا سوا فترة مش قليله دخلتي قلبي من اول كام يوم بس اتكلمنا فيهم ارتحتلك من فترة كبيرة اوي وكنت
+                    حاسس انك جزء مني وفعلا مبتتعوضيش
+               </p>
+               <div class="timeline timeline--after-lead">
+                    <article class="glass-card timeline-item" data-aos="fade-up" data-aos-delay="0">
+                         <h3> ❤بدايتنا</h3>
+                         <p>
+                              بدايتنا  كانت حلوة كان ممكن منتكامش اصلا بسبب البت جنى بس في الاخر ارتحتلك اه اتكلمنا يومين بس وارتبطنا بس اهم حاجه ان عشت معاكي احلى ايام حياتي 😍😂</p>
+                    </article>
+                    <article class="glass-card timeline-item" data-aos="fade-up" data-aos-delay="100">
+                         <h3>❤ علاقتنا </h3>
+                         <p>
+                              مش عارف ابدا منين بس والله مهما اتكلم مش هيوصف اللي حسيت بيه لما ارتبطنا اخدنا فترة سوا
+                              بنحب بعض وبعدها بدات رحلة اننا نستحمل علشان نبقى  سوا والحمدلله استحملنا وكملنا بعد كل مشاكلنا دي بس احنا ملناش غير بعض اصلا المهم اننا لسه سوا ومع بعض  ودايما هنكون سوا لاني واثق ف  حبك ليا اويي ينن عينيا
+                         </p>
+                    </article>
+                    <article class="glass-card timeline-item" data-aos="fade-up" data-aos-delay="200">
+                         <h3>😂مشاكلنا </h3>
+                         <p>
+                              طبعااا مشاكلنااخر فتره كتييره اوييي وفي زعل بينا جامد دا غير اننا سبنا بعض مرتين بس بجد اللي دايما بيريحني اننا دايما سوا وبنرجع نترمي ف حضن بعض  😂❤❤</p>
+                    </article>
+               </div>
+          </section>
+
+          <section class="section" id="countdown" data-aos="zoom-in">
+               <h2 class="section__title">اول يوم بدانا نتكلم فيه كان </h2>
+               <p class="section__label">27/10/2026 friday</p>
+               <div class="countdown-wrap glass-card countdown-wrap--narrow">
+                    <p class="section__lead section__lead--center">
+                         دي بقا الايام  اللي كملناها سوا ولسه هنكمل سوا للاخر ي روح قلبي 😍
+                    </p>
+                    <div class="countdown-grid">
+                         <div class="countdown-unit"><strong id="cd-days">0</strong><span>يوم</span></div>
+                         <div class="countdown-unit"><strong id="cd-hours">00</strong><span>ساعة</span></div>
+                         <div class="countdown-unit"><strong id="cd-mins">00</strong><span>دقيقة</span></div>
+                         <div class="countdown-unit"><strong id="cd-secs">00</strong><span>ثانية</span></div>
+                    </div>
+               </div>
+          </section>
+
+          <section class="section" id="favorite-picture" data-aos="fade-up">
+               <p class="section__label">favorite picture</p>
+               <h1>اكتر صور بحبها وفاتحها 24 ساعه 🤩</h1>
+               <p class="section__lead section__lead--mb-lg">يدخلو القلب بجدد 🤩</p>
+               <div class="swiper memories-slider">
+                    <div class="swiper-wrapper">
+                         <div class="swiper-slide">
+                              <div class="slide-inner slide-inner--photo">
+                                   <img class="slide-inner__img" data-memory-index="0" src="pic/2.jpg" alt="ذكرى ١"
+                                        loading="lazy" decoding="async">
+                              </div>
+                         </div>
+                         <div class="swiper-slide">
+                              <div class="slide-inner slide-inner--photo">
+                                   <img class="slide-inner__img" data-memory-index="1" src="pic/101.jpg" alt="ذكرى ٢"
+                                        loading="lazy" decoding="async">
+                              </div>
+                         </div>
+                         <div class="swiper-slide">
+                              <div class="slide-inner slide-inner--photo">
+                                   <img class="slide-inner__img" data-memory-index="2" src="pic/102.jpg" alt="ذكرى ٣"
+                                        loading="lazy" decoding="async">
+                              </div>
+                         </div>
+                         <div class="swiper-slide">
+                              <div class="slide-inner slide-inner--photo">
+                                   <img class="slide-inner__img" data-memory-index="3" src="pic/103.jpg" alt="ذكرى ٤"
+                                        loading="lazy" decoding="async">
+                              </div>
+                         </div>
+                         <div class="swiper-slide">
+                              <div class="slide-inner slide-inner--photo">
+                                   <img class="slide-inner__img" data-memory-index="4" src="pic/0.jpg" alt="ذكرى ٥"
+                                        loading="lazy" decoding="async">
+                              </div>
+                         </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+               </div>
+          </section>
+
+          <section class="section" id="gallery" data-aos="fade-up">
+               <p class="section__label">Gallery</p>
+               <h2 class="section__title">حلاوتكك ملهاش حل وربي </h2>
+               <p class="section__lead section__lead--mb-lg">حبيت الموضوع قلت احط صور تاني 😂</p>
+               <div class="gallery-grid" id="gallery-grid">
+                    <div class="gallery-item">
+                         <img class="gallery-item__img" data-gallery-index="0" src="pic/6.jpg" alt="معرض ١"
+                              loading="lazy" decoding="async">
+                    </div>
+                    <div class="gallery-item">
+                         <img class="gallery-item__img" data-gallery-index="1" src="pic/7.jpg" alt="معرض ٢"
+                              loading="lazy" decoding="async">
+                    </div>
+                    <div class="gallery-item">
+                         <img class="gallery-item__img" data-gallery-index="2" src="pic/8.jpg" alt="معرض ٣"
+                              loading="lazy" decoding="async">
+                    </div>
+                    <div class="gallery-item">
+                         <img class="gallery-item__img" data-gallery-index="3" src="pic/9.jpg" alt="معرض ٤"
+                              loading="lazy" decoding="async">
+                    </div>
+                    <div class="gallery-item">
+                         <img class="gallery-item__img" data-gallery-index="4" src="pic/1.jpg" alt="معرض ٥"
+                              loading="lazy" decoding="async">
+                    </div>
+                    <div class="gallery-item">
+                         <img class="gallery-item__img" data-gallery-index="5" src="pic/4.jpg" alt="معرض ٦"
+                              loading="lazy" decoding="async">
+                    </div>
+                    <div class="gallery-item">
+                         <img class="gallery-item__img" data-gallery-index="6" src="pic/3.jpg" alt="معرض ٧"
+                              loading="lazy" decoding="async">
+                    </div>
+                    <div class="gallery-item">
+                         <img class="gallery-item__img" data-gallery-index="7" src="pic/13.jpg " alt="معرض ٨"
+                              loading="lazy" decoding="async">
+                    </div>
+                    <div class="gallery-item">
+                         <img class="gallery-item__img" data-gallery-index="8" src="pic/13.jpg " alt="معرض 9"
+                              loading="lazy" decoding="async">
+                    </div>
+               </div>
+          </section>
+
+          <section class="section" id="quotes" data-aos="fade-up">
+               <p class="section__label">Words of heart</p>
+               <h2 class="section__title">Love notes</h2>
+               <div class="quotes-row quotes-row--after-lead">
+                    <blockquote class="glass-card quote-card" data-aos="fade-up" data-aos-delay="0">
+                         <p>انا اسف</p>
+                         انا اسف علشان زعلتك مني كتير الفتره الاخيره انا اسف علشان اتغيرت شوية معاكي عن الاول انا اسف لان تفكيري اتغير اسف على كل حاجه بجد
+                    </blockquote>
+                    <blockquote class="glass-card quote-card" data-aos="fade-up" data-aos-delay="80">
+                         <p>بحبك بقا يملوكتي</p>
+                         بحبك والله حب  ميتوصفش اه غلط كتير بس دا مينكرش اني لسه بحبك اوي وبحب كل تفاصيلك بحبك لما بتبعتي البوسه اللي بتجنني وبكون واثق فيكي بعدها انك هتعملي اللي قلت عليه فعلا اه ساعات بتعملي حاجه تدايقني بس المهم اننا نتصالح اتمنى بس بردو علاقتنا ترجع زي ماكانت  هنستحمل كمان الايام دي زي ما استحملنا اللي قبلها واتمنا نقضي وقت اكتر سواا واحنا كويسين مع بعض  بحبكك اووويييي يملوكتي والله 😍👄
+                    </blockquote>
+                    <blockquote class="glass-card quote-card" data-aos="fade-up" data-aos-delay="160">
+                         <p>هنكون سوا دايماا</p>
+                         بتمنى بجد نكون سوا ونكمل الباقي من عمرنا سوا بتمنى اننا نوصل للاخر ةنحكي كل مشاكلنا دي ل سليا واخوها هنوصل ان شاء الله ومتقلقيش هخلي كل البنات تقولك يبختك وعهد الله عيون ما ليها حل 😂😘
+                    </blockquote>
+               </div>
+          </section>
+     </main>
+
+     <footer class="footer">
+          <div class="footer__marquee" aria-hidden="true">
+               <div class="footer__marquee-track">
+                    <span class="footer__marquee-inner">بحبك اوي , وحبنا هيزيد وهنكمل سوا. بحبك اوي , وحبنا هيزيد وهنكمل سوا. بحبك اوي, وحبنا هيزيد وهنكمل سوا
+                    </span>
+                    <span class="footer__marquee-inner">With love, always · With love, always · With love, always · With
+                         love, always ·
+                    </span>
+               </div>
+          </div>
+          <small>© <span id="year"></span> — Crafted as a cinematic love story. All rights reserved.</small>
+     </footer>
+
+     <script src="js/media-config.js"></script>
+     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+     <script src="js/main.js" defer></script>
+</body>
+
+</html>
